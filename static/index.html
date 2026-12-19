@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calibra · Sprint planning</title>
+<meta name="theme-color" content="#0b0b0b">
+<script>try{if(localStorage.getItem("calibra-theme")==="dark")document.documentElement.classList.add("night")}catch{}</script>
+<link rel="preload" as="font" href="/static/bodoni.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/studio.css">
+<link rel="icon" href="data:,">
+<script defer src="/static/app.js"></script>
+<script defer src="/static/studio.js"></script>
+</head><body class="intro">
+<header id="workbar" hidden><div class="wrap bar">
+<a href="#home" class="brand" aria-label="Calibra home"><i class="logo"></i>Calibra</a>
+<nav></nav>
+<div class="row tools"><button class="iconbtn" id="theme" onclick="toggleTheme()" aria-label="Switch theme"></button><button class="btn subtle" id="menu" onclick="settings()">Demo options</button></div>
+</div></header>
+<section id="start">
+ <div class="splash">
+ <div class="coverbar">
+ <a class="brand" href="#home"><i class="logo"></i>Calibra</a>
+ <div class="sitelinks"><a href="#how">How it works</a><a href="#history">Sprint history</a><button onclick="showFilm()">Walkthrough</button></div>
+ <a class="launch" href="#plan">Open planner <span data-icon="up"></span></a>
+ </div>
+ <div class="stage">
+ <div class="artspace"><canvas id="sculpture" aria-label="A rotating knot of warm ivory particles. Drag to turn it."></canvas></div>
+ <div class="caption">
+ <div class="eyeline"><i></i> Sprint intelligence</div>
+ <h1><span id="headline" title="Tap to drop the letters, then drag to toss" role="button" tabindex="0" aria-label="Plan with. Tap to drop letters and drag to toss.">Plan with</span><em>hindsight.</em></h1>
+ <p>Calibra learns from past sprints to sharpen estimates and flag overload before your team commits.</p>
+ <div class="startactions"><a class="go" href="#plan">Get started <span data-icon="arrow"></span></a><button onclick="showFilm()" class="film"><i><svg width="14" height="14" viewBox="0 0 16 16"><path fill="currentColor" d="M4 2L14 8 4 14Z"/></svg></i> Watch demo</button></div>
+ </div>
+ </div>
+ <div class="coverfoot"><a href="#how"><span data-icon="down"></span> Scroll to explore</a><div class="piece"><button id="prevshape" aria-label="Previous sculpture" data-icon="right"></button><span id="fig">01 / 03</span><button id="nextshape" aria-label="Next sculpture" data-icon="right"></button><button id="stopmotion" aria-label="Pause motion">II</button></div></div>
+ </div>
+ <div id="portal"><div class="gate"><div class="behind"><div class="eyeline">Sprint intelligence</div><b></b><a href="#plan" class="go">View sprint <span data-icon="arrow"></span></a></div><canvas aria-hidden="true"></canvas></div></div><section id="how">
+ <div class="eyeline"><i></i> How it works</div><h2>From a guess to <em>a forecast.</em></h2>
+ <div id="steps"></div>
+ <div class="startactions"><a class="go" href="#plan">Open planner <span data-icon="arrow"></span></a><a class="plain" href="#memory">Explore memory <span data-icon="up"></span></a><button class="plain" onclick="references()">Design references</button></div>
+ </section>
+</section>
+<main hidden class="wrap" id="main" aria-live="polite"></main>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+<aside id="assistant" aria-label="Calibra help" hidden>
+ <div class="between" id="handle" tabindex="0" title="Drag to move · Arrow keys to reposition · Home to reset" aria-label="Move chat with arrow keys"><div class="row"><div id="portrait"></div><div><strong>Cali</strong><small>Local sprint assistant</small></div></div><div class="row"><button class="iconbtn" aria-label="Reset position" title="Reset position" onclick="resetCali()" data-icon="history"></button><button class="iconbtn" onclick="helpOpen(false)" aria-label="Close assistance" data-icon="x"></button></div></div>
+ <div id="log" role="log"></div>
+ <div id="promptlist"></div>
+ <form id="ask"><input required aria-label="Message Calibra" placeholder="Ask about your sprint…" maxlength="450" autocomplete="off"><button aria-label="Send message" data-icon="arrow"></button></form>
+</aside>
+<button id="helper" aria-label="Ask Calibra" aria-expanded="false" aria-description="Drag to move or use the arrow keys" aria-controls="assistant" onclick="helpOpen()"></button>
+</body></html>
